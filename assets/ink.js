@@ -5,9 +5,9 @@ export function start(signal) {
   layer.className = 'pointer-trail';
   layer.setAttribute('aria-hidden','true');
   const canvas = document.createElement('canvas');
-  const spills = document.createElement('div');
-  layer.append(canvas,spills);
-  document.body.prepend(layer);
+  canvas.className = 'ink-stroke';
+  canvas.setAttribute('aria-hidden','true');
+  document.body.prepend(layer,canvas);
   const ctx = canvas.getContext('2d');
   let points = [], tail, dirty, frame = 0;
   function resize() {
@@ -19,8 +19,9 @@ export function start(signal) {
   const controls = 'a,button,input,textarea,select,label,h1,h2,h3,p,.result-card,.rate-row,.json-pane,.cron-studio,.modal,.theme-popover,.drag-handle,.ts-current,.food-container,.example-tag,.ts-tabs,[role="button"]';
   // 不再只取每帧最后一个点。保留弯道里的合并采样，按路程而不是事件数量采样。
   window.addEventListener('pointermove',event => {
-    if (event.pointerType === 'touch') return;
-    if (event.target.closest(controls)) { tail = null; return; }
+    if (event.pointerType === 'touch' || event.buttons) { tail = null; return; }
+    // 经过内容仍连续采样，只逐渐减淡墨量，不按元素的矩形边界截断。
+    const ink = event.target.closest(controls) ? .13 : 1;
     const samples = event.getCoalescedEvents?.();
     for (const p of samples?.length ? samples : [event]) {
       const x=p.clientX, y=p.clientY, t=p.timeStamp;
@@ -31,7 +32,8 @@ export function start(signal) {
       const load=p.pointerType==='pen' && p.pressure ? p.pressure : 1/(1+speed*.85);
       const target=(3+13*load)*(.7+.5*Math.abs((dx*.34-dy*.94)/(d||1)));
       const w=down ? 1.4 : tail.w+(target-tail.w)*(1-Math.exp(-d/13));
-      tail={x,y,t,w,down,s:down?0:tail.s+d,tx:down?0:dx/d,ty:down?0:dy/d}; points.push(tail);
+      const strength=down ? ink : ink+(tail.strength-ink)*Math.exp(-d/10);
+      tail={x,y,t,w,strength,down,s:down?0:tail.s+d,tx:down?0:dx/d,ty:down?0:dy/d}; points.push(tail);
     }
     if (!frame && points.length) frame=requestAnimationFrame(paint);
   },{passive:true,signal});
@@ -57,7 +59,7 @@ export function start(signal) {
         const px=p.x-p.ty*stray+p.tx*tip, py=p.y+p.tx*stray+p.ty*tip;
         const dry=Math.sin(p.s*.052+f*2.37)+.45*Math.sin(p.s*.137-f);
         if (prev && !p.down && (Math.abs(u)<.45 || dry>-.65)) {
-          ctx.globalAlpha=(.34+.34*(1-Math.abs(u)))*Math.min(1,life*1.7);
+          ctx.globalAlpha=p.strength*(.34+.34*(1-Math.abs(u)))*Math.min(1,life*1.7);
           ctx.lineWidth=Math.max(.48,w*(.14+.19*(1-Math.abs(u))));
           ctx.beginPath(); ctx.moveTo(prev[0],prev[1]); ctx.lineTo(px,py); ctx.stroke();
         }
@@ -67,7 +69,7 @@ export function start(signal) {
     frame=requestAnimationFrame(paint);
   }
   window.addEventListener('click',event=>{
-    if (event.detail && event.button===0 && !event.target.closest(controls) && !window.getSelection()?.toString()) spill(spills,event,signal);
+    if (event.detail && event.button===0 && !event.target.closest(controls) && !window.getSelection()?.toString()) spill(layer,event,signal);
   },{passive:true,signal});
-  signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);layer.remove();},{once:true});
+  signal.addEventListener('abort',()=>{cancelAnimationFrame(frame);canvas.remove();layer.remove();},{once:true});
 }
