@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #202522;
+  background: #f7f7f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+.shell { width: min(100% - 40px, 960px); margin: auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 72px; border-bottom: 1px solid #d8d9d1; }
+.brand { font-size: 19px; font-weight: 750; text-decoration: none; }
+.all-tools { color: #4d574e; font-size: 14px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+main { padding: clamp(52px, 10vw, 112px) 0 76px; }
+.eyebrow { margin: 0 0 18px; color: #445298; font: 650 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+h1 { max-width: 780px; margin: 0; font-size: clamp(38px, 7vw, 66px); line-height: 1.1; letter-spacing: -.045em; }
+.lead { max-width: 680px; margin: 22px 0 30px; color: #5d655f; font-size: 18px; line-height: 1.8; }
+.launch { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 4px; background: #414d97; color: #fff; font-size: 15px; font-weight: 650; text-decoration: none; }
+.launch:hover { background: #303c83; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; padding-top: 38px; border-top: 1px solid #d8d9d1; }
+.details h2 { margin: 0 0 10px; font-size: 17px; }
+.details p { margin: 0; color: #5d655f; font-size: 14px; line-height: 1.85; }
+.tool-index { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 52px; padding-top: 20px; border-top: 1px solid #d8d9d1; }
+.tool-index a { color: #4d574e; font-size: 13px; text-underline-offset: 3px; }
+footer { padding: 20px 0 30px; color: #737a73; font-size: 12px; }
+@media (max-width: 600px) {
+  .shell { width: min(100% - 32px, 960px); }
+  .topbar { min-height: 60px; }
+  main { padding-top: 58px; }
+  .lead { font-size: 16px; }
+  .details { grid-template-columns: 1fr; gap: 24px; }
+}

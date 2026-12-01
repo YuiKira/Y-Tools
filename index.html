@@ -3,7 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Y-Tools</title>
+    <title>Y-Tools 多功能在线工具箱 - 汇率换算、JSON 格式化与开发工具</title>
+    <meta name="description" content="Y-Tools 是轻量免费的多功能在线工具箱，提供汇率换算、JSON 格式化与校验、时间戳转换、Cron 表达式生成、测试文件生成和随机转盘。打开即用。">
+    <link rel="canonical" href="https://tools.yuitechs.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Y-Tools">
+    <meta property="og:title" content="Y-Tools 多功能在线工具箱">
+    <meta property="og:description" content="汇率换算、JSON 格式化、时间戳转换和更多轻量在线工具，打开即用。">
+    <meta property="og:url" content="https://tools.yuitechs.com/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Y-Tools 多功能在线工具箱",
+            "url": "https://tools.yuitechs.com/",
+            "description": "提供汇率换算、JSON 格式化、时间戳转换、Cron 表达式生成、测试文件生成和随机转盘的免费在线工具箱。",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "featureList": [
+                "汇率换算",
+                "JSON 格式化与校验",
+                "Unix 时间戳转换",
+                "Cron 表达式生成",
+                "测试文件生成",
+                "随机转盘"
+            ]
+        }
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjMjhhNzQ1Ii8+CiAgPHBhdGggZD0iTTggOGgzdjZoNlY4aDN2MTZoLTN2LTZIOXY2SDhWOHoiIGZpbGw9IndoaXRlIi8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMi41IiBmaWxsPSIjZmZkNzAwIi8+Cjwvc3ZnPgo=">
     <script defer src="assets/vendor/Sortable.min.js"></script>
     <style>
@@ -2871,6 +2899,11 @@ body{padding:1rem}.container{max-width:1520px;gap:1.25rem}.content{padding:1rem}
             document.getElementById('ts-from-date-input').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') dateToTs();
             });
+
+            const requestedTool = new URLSearchParams(location.search).get('tool');
+            if (['currency', 'json', 'food', 'testfile', 'timestamp', 'cron'].includes(requestedTool)) {
+                document.getElementById(`nav-${requestedTool}`).click();
+            }
         }
 
         init();
