@@ -1,6 +1,6 @@
 /* 纸墨：与经典主题共用工具和数据，仅切换工作区的排版。 */
 .folio-only { display: none; }
-.sidebar-item { font-family: inherit; color: var(--text-color); }
+.sidebar-item { font-family: inherit; color: var(--text-color); text-decoration: none; }
 .palette-folio { --option-accent: #414b99; --option-soft: #f6f5f0; }
 .json-tree-actions { display: flex; gap: .25rem; margin-right: auto; }
 .json-tree-actions button { font-size: .75rem; padding: .2rem .45rem; }
